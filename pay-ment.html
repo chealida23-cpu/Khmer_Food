@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout / Payment - Bootstrap</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --muted: #6b7280;
+        --card-radius: 10px;
+        --accent: #0d6efd;
+        --light-bg: #f7fafc;
+      }
+      body {
+        background: rgb(25, 157, 146);
+        color: #1c5d4b;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      .checkout-wrap {
+        max-width: 1100px;
+        margin: 60px auto;
+        padding: 30px;
+      }
+      .panel {
+        background: var(--light-bg);
+        border-radius: var(--card-radius);
+        padding: 24px;
+      }
+      .left-panel {
+        border-radius: var(--card-radius);
+      }
+      .payment-option {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: #fbfdff;
+        border: 1px solid #eef2f7;
+        cursor: pointer;
+      }
+      .payment-option input {
+        margin-right: 12px;
+      }
+      .card-logos img {
+        height: 20px;
+        margin-left: 8px;
+      }
+      .field-row .form-control {
+        height: 44px;
+      }
+      .small-muted {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .summary {
+        background: #fff;
+        border: 1px solid #eceff6;
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .summary .line {
+        border-bottom: 1px solid #f1f5f9;
+        padding: 12px 0;
+      }
+      .price {
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+      .cta {
+        width: 100%;
+        height: 48px;
+        border-radius: 8px;
+      }
+      .link-muted {
+        font-size: 0.9rem;
+        color: var(--accent);
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      @media (max-width: 991px) {
+        .checkout-wrap {
+          margin: 20px 12px;
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="checkout-wrap">
+      <div class="row g-4">
+        <!-- LEFT: Payment Method -->
+        <div class="col-lg-7">
+          <div class="panel left-panel">
+            <h6 class="mb-3">Payment Method</h6>
+
+            <!-- Options -->
+            <!-- Payment Method -->
+            <h6 class="mb-3 text-danger">💳 វិធីសាស្រ្តបង់ប្រាក់</h6>
+            <div class="mb-3">
+              <select class="form-select" id="paymentMethod" required>
+                <option value="">-- ជ្រើសរើសវិធីសាស្រ្តបង់ប្រាក់ --</option>
+                <option value="Cash">ប្រាក់សុទ្ធ (Cash)</option>
+                <option value="Card">កាតឥណពន្ធ / ប័ណ្ណឥណពន្ធ (Card)</option>
+                <option value="MobilePay">
+                  Mobile Payment (e.g., Wing, Pi Pay)
+                </option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="payment-option mb-2" for="opt-paypal">
+                <div class="d-flex align-items-center">
+                  <input id="opt-paypal" name="payOpt" type="radio" checked />
+                  <div>
+                    <div class="fw-semibold">Paypal</div>
+                    <div class="small-muted">Use your PayPal account</div>
+                  </div>
+                </div>
+                <div class="ms-2">
+                  <i
+                    class="bi bi-paypal"
+                    style="font-size: 1.25rem; color: #003087"
+                  ></i>
+                </div>
+              </label>
+
+              <label class="payment-option" for="opt-card">
+                <div class="d-flex align-items-center">
+                  <input id="opt-card" name="payOpt" type="radio" />
+                  <div>
+                    <div class="fw-semibold">Credit card</div>
+                    <div class="small-muted">
+                      Pay with Visa, MasterCard, Amex
+                    </div>
+                  </div>
+                </div>
+                <div class="card-logos ms-2">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg"
+                    alt="visa"
+                  />
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png"
+                    alt="mc"
+                    style="height: 16px"
+                  />
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/3/30/Discover_Card_logo.svg"
+                    alt="disc"
+                    style="height: 16px"
+                  />
+                </div>
+              </label>
+            </div>
+
+            <!-- Card form (visible when Credit card selected) -->
+            <form id="card-form" class="mt-3" style="display: none">
+              <div class="mb-3">
+                <label class="form-label small-muted">Card Number</label>
+                <div class="input-group field-row">
+                  <span class="input-group-text"
+                    ><i class="bi bi-credit-card-2-front"></i
+                  ></span>
+                  <input
+                    class="form-control"
+                    placeholder="0000 0000 0000 0000"
+                    maxlength="19"
+                    id="cardnumber"
+                  />
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label class="form-label small-muted">Expiry Date</label>
+                  <input class="form-control" placeholder="MM/YY" id="expiry" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label small-muted">CVC/CVV</label>
+                  <input class="form-control" placeholder="000" id="cvc" />
+                </div>
+              </div>
+
+              <div class="small text-muted">
+                <i class="bi bi-lock-fill"></i> Your transaction is secured with
+                SSL certificate
+              </div>
+            </form>
+
+            <!-- If paypal chosen show small note -->
+            <div id="paypal-note" class="mt-3">
+              <div class="small-muted">
+                You will be redirected to PayPal to complete your purchase.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Summary -->
+        <div class="col-lg-5">
+          <div class="summary">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">
+                  Pro <small class="small-muted"> (Billed Monthly) ▾ </small>
+                </div>
+                <div>
+                  <a class="link-muted">Save 20% with annual billing</a>
+                </div>
+              </div>
+              <div class="price">
+                $9.99 <small class="small-muted">/month</small>
+              </div>
+            </div>
+
+            <div class="line d-flex justify-content-between">
+              <div class="small-muted">Referral Bonuses</div>
+              <div class="text-danger">- $2.00</div>
+            </div>
+
+            <div class="line d-flex justify-content-between">
+              <div class="small-muted">
+                Vat <i class="bi bi-info-circle" title="Value added tax"></i>
+              </div>
+              <div class="small-muted">-20%</div>
+            </div>
+
+            <div class="line d-flex justify-content-between">
+              <div>
+                <div class="small-muted">Today you pay(US Dollars)</div>
+                <div class="small-muted">After 30 days $9.59</div>
+              </div>
+              <div class="fw-semibold">$0</div>
+            </div>
+
+            <div class="mt-3">
+              <button id="tryBtn" class="btn btn-primary cta">
+                Try it free for 30 days
+              </button>
+            </div>
+
+            <div class="text-center mt-3">
+              <a class="link-muted">Have a promo code?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Toggle showing card form / paypal note based on selected option
+      const optCard = document.getElementById("opt-card");
+      const optPaypal = document.getElementById("opt-paypal");
+      const cardForm = document.getElementById("card-form");
+      const paypalNote = document.getElementById("paypal-note");
+
+      function updatePaymentUI() {
+        if (optCard.checked) {
+          cardForm.style.display = "block";
+          paypalNote.style.display = "none";
+        } else {
+          cardForm.style.display = "none";
+          paypalNote.style.display = "block";
+        }
+      }
+
+      document.querySelectorAll('input[name="payOpt"]').forEach((r) => {
+        r.addEventListener("change", updatePaymentUI);
+      });
+
+      // simple input formatting for card number
+      const cardInput = document.getElementById("cardnumber");
+      cardInput &&
+        cardInput.addEventListener("input", (e) => {
+          let val = e.target.value.replace(/\D/g, "").slice(0, 16);
+          let parts = [];
+          for (let i = 0; i < val.length; i += 4)
+            parts.push(val.slice(i, i + 4));
+          e.target.value = parts.join(" ");
+        });
+
+      // initialize
+      updatePaymentUI();
+    </script>
+  </body>
+</html>
